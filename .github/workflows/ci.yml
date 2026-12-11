@@ -1,0 +1,99 @@
+name: Sikka CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: SikkaFinalPhase4EVER
+
+jobs:
+  functional-tests:
+    name: Functional tests (white-box + black-box)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov pytest-html
+
+      - name: Create test encryption keys
+        run: |
+          echo "SIKKA_DATA_KEY=$(python security.py --new-keys | grep DATA | cut -d= -f2-)" >> $GITHUB_ENV
+          echo "SIKKA_INDEX_KEY=$(python security.py --new-keys | grep INDEX | cut -d= -f2-)" >> $GITHUB_ENV
+
+      - name: Run functional tests
+        run: |
+          mkdir -p reports
+          pytest test_whitebox.py test_blackbox.py test_security.py -v \
+            --junitxml=reports/functional.xml \
+            --html=reports/functional-report.html --self-contained-html \
+            --cov=main --cov=security --cov-branch \
+            --cov-report=xml:reports/coverage.xml --cov-report=html:reports/coverage-html --cov-report=term
+
+      - name: Write results summary
+        if: always()
+        run: python ../.github/scripts/summary.py "Functional tests" reports/functional.xml reports/coverage.xml
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: functional-test-report
+          path: SikkaFinalPhase4EVER/reports/
+
+  non-functional-tests:
+    name: Non-functional tests (performance, reliability, security)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-html bandit
+
+      - name: Create test encryption keys
+        run: |
+          echo "SIKKA_DATA_KEY=$(python security.py --new-keys | grep DATA | cut -d= -f2-)" >> $GITHUB_ENV
+          echo "SIKKA_INDEX_KEY=$(python security.py --new-keys | grep INDEX | cut -d= -f2-)" >> $GITHUB_ENV
+
+      - name: Run performance, reliability and security tests
+        run: |
+          mkdir -p reports
+          pytest test_nonfunctional.py -v \
+            --junitxml=reports/non-functional.xml \
+            --html=reports/non-functional-report.html --self-contained-html
+
+      - name: Security scan (Bandit)
+        if: always()
+        run: |
+          bandit -r main.py security.py -f json -o reports/bandit.json --exit-zero
+          bandit -r main.py security.py -f html -o reports/bandit-report.html --exit-zero
+
+      - name: Write results summary
+        if: always()
+        run: python ../.github/scripts/summary.py "Non-functional tests" reports/non-functional.xml reports/bandit.json
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: non-functional-test-report
+          path: SikkaFinalPhase4EVER/reports/
