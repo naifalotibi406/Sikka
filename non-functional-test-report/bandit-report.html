@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    Bandit Report
+</title>
+
+<style>
+
+html * {
+    font-family: "Arial", sans-serif;
+}
+
+pre {
+    font-family: "Monaco", monospace;
+}
+
+.bordered-box {
+    border: 1px solid black;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    padding-left:1em;
+}
+
+.metrics-box {
+    font-size: 1.1em;
+    line-height: 130%;
+}
+
+.metrics-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: .25em;
+}
+
+.issue-description {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.candidate-issues {
+    margin-left: 2em;
+    border-left: solid 1px; LightGray;
+    padding-left: 5%;
+    margin-top: .2em;
+    margin-bottom: .2em;
+}
+
+.issue-block {
+    border: 1px solid LightGray;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+}
+
+.issue-sev-high {
+    background-color: Pink;
+}
+
+.issue-sev-medium {
+    background-color: NavajoWhite;
+}
+
+.issue-sev-low {
+    background-color: LightCyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="metrics">
+    <div class="metrics-box bordered-box">
+        <div class="metrics-title">
+            Metrics:<br>
+        </div>
+        Total lines of code: <span id="loc">952</span><br>
+        Total lines skipped (#nosec): <span id="nosec">0</span>
+    </div>
+</div>
+
+
+
+
+<br>
+<div id="results">
+    
+<div id="issue-0">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'sikka_heritage_2026_secure'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>8<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+7	app = Flask(__name__)
+8	app.secret_key = &quot;sikka_heritage_2026_secure&quot;
+9	app.config.update(
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-1">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'Password'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>57<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+56	    &quot;legend_taken&quot;:&quot;Taken&quot;,&quot;legend_selected&quot;:&quot;Selected&quot;,
+57	    &quot;username&quot;:&quot;Username&quot;,&quot;password&quot;:&quot;Password&quot;,
+58	    &quot;signin_sub&quot;:&quot;Saudi Arabia&#x27;s Railway&quot;,&quot;credentials&quot;:&quot;Test Accounts&quot;,
+59	    &quot;calc_title&quot;:&quot;Price Breakdown&quot;,
+60	    &quot;faq_title&quot;:&quot;Frequently Asked Questions&quot;,
+61	    &quot;faq_book_q&quot;:&quot;How do I book a ticket?&quot;,
+62	    &quot;faq_book_a&quot;:&quot;Log in, go to Book Now, search your route, pick a train, choose class and seat, then confirm.&quot;,
+63	    &quot;faq_cancel_q&quot;:&quot;Can I cancel my reservation?&quot;,
+64	    &quot;faq_cancel_a&quot;:&quot;Yes. Go to My Bookings, find the reservation, and click Cancel.&quot;,
+65	    &quot;faq_child_q&quot;:&quot;What is the child discount?&quot;,
+66	    &quot;faq_child_a&quot;:&quot;Children receive a 50% discount on both Economy and Business class.&quot;,
+67	    &quot;faq_class_q&quot;:&quot;What is the difference between Economy and Business?&quot;,
+68	    &quot;faq_class_a&quot;:&quot;Business Class has wider premium seats and superior service.&quot;,
+69	    &quot;faq_id_q&quot;:&quot;What ID do I need?&quot;,
+70	    &quot;faq_id_a&quot;:&quot;A valid Saudi National ID (10 digits, starts with 1 or 2) or Iqama.&quot;,
+71	    &quot;policy_title&quot;:&quot;Travel Policies&quot;,
+72	    &quot;policy_1&quot;:&quot;Passengers must arrive at least 15 minutes before departure.&quot;,
+73	    &quot;policy_2&quot;:&quot;Cancellations are free up to 2 hours before departure.&quot;,
+74	    &quot;policy_3&quot;:&quot;Children under 2 years travel free on a parent&#x27;s lap.&quot;,
+75	    &quot;policy_4&quot;:&quot;No smoking in any train car.&quot;,
+76	    &quot;contact_title&quot;:&quot;Contact Us&quot;,&quot;contact_email&quot;:&quot;support.sikka@gmail.com&quot;,
+77	    &quot;contact_phone&quot;:&quot;+966 56 474 5505&quot;,
+78	    &quot;about_title&quot;:&quot;About Sikka&quot;,
+79	    &quot;about_desc&quot;:&quot;Sikka is a university project by four CS students at Imam Mohammad Ibn Saud Islamic University, built for CS1350 Software Engineering 1.&quot;,
+80	    &quot;about_vision_title&quot;:&quot;Our Vision&quot;,
+81	    &quot;about_vision&quot;:&quot;To create a fast, bilingual, and accessible rail booking platform for the Kingdom, inspired by Vision 2030.&quot;,
+82	    &quot;about_team&quot;:&quot;Our Team&quot;,&quot;about_tech&quot;:&quot;Built With&quot;,
+83	    &quot;manage_schedules&quot;:&quot;Manage Dates&quot;,&quot;avail_dates&quot;:&quot;Available Dates&quot;,
+84	    &quot;manage_images&quot;:&quot;Manage Images&quot;,
+85	  },
+86	  &quot;ar&quot;:{
+87	    &quot;app_name&quot;:&quot;سِكَّة&quot;,&quot;tagline&quot;:&quot;تربط المملكة&quot;,
+88	    &quot;home&quot;:&quot;الرئيسية&quot;,&quot;dashboard&quot;:&quot;لوحة التحكم&quot;,&quot;trains&quot;:&quot;القطارات&quot;,
+89	    &quot;passengers&quot;:&quot;المسافرون&quot;,&quot;reservations&quot;:&quot;الحجوزات&quot;,&quot;reports&quot;:&quot;التقارير&quot;,
+90	    &quot;about&quot;:&quot;من نحن&quot;,&quot;help&quot;:&quot;المساعدة&quot;,&quot;logout&quot;:&quot;خروج&quot;,&quot;login&quot;:&quot;دخول&quot;,
+91	    &quot;book_now&quot;:&quot;احجز الآن&quot;,&quot;cancel&quot;:&quot;إلغاء&quot;,&quot;save&quot;:&quot;حفظ&quot;,
+92	    &quot;add&quot;:&quot;إضافة&quot;,&quot;edit&quot;:&quot;تعديل&quot;,&quot;delete&quot;:&quot;حذف&quot;,
+93	    &quot;confirmed&quot;:&quot;مؤكد&quot;,&quot;cancelled&quot;:&quot;ملغي&quot;,
+94	    &quot;business&quot;:&quot;درجة رجال الأعمال&quot;,&quot;economy&quot;:&quot;الدرجة الاقتصادية&quot;,
+95	    &quot;adult&quot;:&quot;بالغ&quot;,&quot;child&quot;:&quot;طفل (−50٪)&quot;,
+96	    &quot;seat_class&quot;:&quot;درجة المقعد&quot;,&quot;passenger_type&quot;:&quot;نوع المسافر&quot;,
+97	    &quot;price&quot;:&quot;السعر (ريال)&quot;,&quot;base_price&quot;:&quot;السعر الأساسي&quot;,
+98	    &quot;destinations&quot;:&quot;الوجهات&quot;,&quot;route_map&quot;:&quot;شبكة القطارات&quot;,
+99	    &quot;welcome&quot;:&quot;سافر عبر المملكة بأناقة&quot;,
+100	    &quot;welcome_sub&quot;:&quot;احجز رحلتك عبر المملكة على سِكَّة.&quot;,
+101	    &quot;select_train&quot;:&quot;اختر القطار&quot;,&quot;select_seat&quot;:&quot;اختر المقعد&quot;,
+102	    &quot;select_passenger&quot;:&quot;اختر المسافر&quot;,&quot;confirm_booking&quot;:&quot;تأكيد الحجز&quot;,
+103	    &quot;total_trains&quot;:&quot;القطارات النشطة&quot;,&quot;total_bookings&quot;:&quot;الحجوزات&quot;,
+104	    &quot;total_passengers&quot;:&quot;المسافرون&quot;,&quot;total_revenue&quot;:&quot;الإيرادات (ريال)&quot;,
+105	    &quot;route&quot;:&quot;المسار&quot;,&quot;departure&quot;:&quot;المغادرة&quot;,&quot;arrival&quot;:&quot;الوصول&quot;,
+106	    &quot;capacity&quot;:&quot;السعة&quot;,&quot;booked&quot;:&quot;محجوز&quot;,&quot;available&quot;:&quot;متاح&quot;,
+107	    &quot;train_name&quot;:&quot;القطار&quot;,&quot;actions&quot;:&quot;الإجراءات&quot;,
+108	    &quot;full_name&quot;:&quot;الاسم الكامل&quot;,&quot;national_id&quot;:&quot;رقم الهوية&quot;,
+109	    &quot;email&quot;:&quot;البريد&quot;,&quot;phone&quot;:&quot;الجوال&quot;,
+110	    &quot;passenger&quot;:&quot;المسافر&quot;,&quot;seat&quot;:&quot;المقعد&quot;,&quot;date&quot;:&quot;التاريخ&quot;,
+111	    &quot;report_type&quot;:&quot;نوع التقرير&quot;,&quot;date_from&quot;:&quot;من&quot;,&quot;date_to&quot;:&quot;إلى&quot;,
+112	    &quot;generate&quot;:&quot;إنشاء&quot;,&quot;daily&quot;:&quot;يومي&quot;,&quot;monthly&quot;:&quot;شهري&quot;,
+113	    &quot;no_data&quot;:&quot;لا توجد بيانات للفترة المحددة.&quot;,
+114	    &quot;new_reservation&quot;:&quot;حجز جديد&quot;,&quot;add_train&quot;:&quot;إضافة قطار&quot;,
+115	    &quot;add_passenger&quot;:&quot;إضافة مسافر&quot;,&quot;my_reservations&quot;:&quot;حجوزاتي&quot;,
+116	    &quot;search_title&quot;:&quot;ابحث عن قطار&quot;,&quot;from_city&quot;:&quot;من&quot;,
+117	    &quot;to_city&quot;:&quot;إلى&quot;,&quot;travel_date&quot;:&quot;تاريخ السفر&quot;,&quot;search_btn&quot;:&quot;بحث&quot;,
+118	    &quot;results_title&quot;:&quot;الرحلات المتاحة&quot;,
+119	    &quot;no_results&quot;:&quot;لا توجد رحلات لهذا المسار في التاريخ المحدد.&quot;,
+120	    &quot;select_this&quot;:&quot;اختر&quot;,&quot;trip_date&quot;:&quot;تاريخ الرحلة&quot;,
+121	    &quot;price_paid&quot;:&quot;المدفوع&quot;,&quot;legend_free&quot;:&quot;متاح&quot;,
+122	    &quot;legend_taken&quot;:&quot;محجوز&quot;,&quot;legend_selected&quot;:&quot;مختار&quot;,
+123	    &quot;username&quot;:&quot;اسم المستخدم&quot;,&quot;password&quot;:&quot;كلمة المرور&quot;,
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-2">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'كلمة المرور'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>123<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+122	    &quot;legend_taken&quot;:&quot;محجوز&quot;,&quot;legend_selected&quot;:&quot;مختار&quot;,
+123	    &quot;username&quot;:&quot;اسم المستخدم&quot;,&quot;password&quot;:&quot;كلمة المرور&quot;,
+124	    &quot;signin_sub&quot;:&quot;سكك حديد المملكة&quot;,&quot;credentials&quot;:&quot;حسابات تجريبية&quot;,
+125	    &quot;calc_title&quot;:&quot;تفاصيل السعر&quot;,
+126	    &quot;faq_title&quot;:&quot;الأسئلة الشائعة&quot;,
+127	    &quot;faq_book_q&quot;:&quot;كيف أحجز تذكرة؟&quot;,
+128	    &quot;faq_book_a&quot;:&quot;سجل دخولك، اذهب إلى البحث، اختر الوجهة والتاريخ، ثم القطار والمقعد.&quot;,
+129	    &quot;faq_cancel_q&quot;:&quot;هل يمكنني إلغاء الحجز؟&quot;,
+130	    &quot;faq_cancel_a&quot;:&quot;نعم، اذهب إلى حجوزاتي واضغط إلغاء.&quot;,
+131	    &quot;faq_child_q&quot;:&quot;ما هو خصم الأطفال؟&quot;,
+132	    &quot;faq_child_a&quot;:&quot;يحصل الأطفال على خصم 50٪ في جميع الدرجات.&quot;,
+133	    &quot;faq_class_q&quot;:&quot;ما الفرق بين الدرجتين؟&quot;,
+134	    &quot;faq_class_a&quot;:&quot;درجة رجال الأعمال أرحب وتوفر خدمة متميزة.&quot;,
+135	    &quot;faq_id_q&quot;:&quot;ما الهوية المطلوبة؟&quot;,
+136	    &quot;faq_id_a&quot;:&quot;هوية وطنية سارية (10 أرقام تبدأ بـ 1 أو 2).&quot;,
+137	    &quot;policy_title&quot;:&quot;سياسات السفر&quot;,
+138	    &quot;policy_1&quot;:&quot;يجب الوصول قبل 15 دقيقة من المغادرة.&quot;,
+139	    &quot;policy_2&quot;:&quot;الإلغاء مجاني قبل ساعتين من المغادرة.&quot;,
+140	    &quot;policy_3&quot;:&quot;الأطفال دون سنتين يسافرون مجاناً.&quot;,
+141	    &quot;policy_4&quot;:&quot;ممنوع التدخين في جميع عربات القطار.&quot;,
+142	    &quot;contact_title&quot;:&quot;تواصل معنا&quot;,&quot;contact_email&quot;:&quot;support@sikka.sa&quot;,
+143	    &quot;contact_phone&quot;:&quot;+966 11 000 0000&quot;,
+144	    &quot;about_title&quot;:&quot;عن سِكَّة&quot;,
+145	    &quot;about_desc&quot;:&quot;سِكَّة مشروع جامعي لأربعة طلاب في جامعة الإمام محمد بن سعود الإسلامية لمادة CS1350.&quot;,
+146	    &quot;about_vision_title&quot;:&quot;رؤيتنا&quot;,
+147	    &quot;about_vision&quot;:&quot;إنشاء منصة حجز قطارات سريعة وثنائية اللغة مستوحاة من رؤية 2030.&quot;,
+148	    &quot;about_team&quot;:&quot;فريق العمل&quot;,&quot;about_tech&quot;:&quot;التقنيات المستخدمة&quot;,
+149	    &quot;manage_schedules&quot;:&quot;إدارة التواريخ&quot;,&quot;avail_dates&quot;:&quot;التواريخ المتاحة&quot;,
+150	    &quot;manage_images&quot;:&quot;إدارة الصور&quot;,
+151	  }
+152	}
+153	
+154	CITIES = [
+155	  {&quot;key&quot;:&quot;riyadh&quot;,  &quot;img&quot;:&quot;images/city_riyadh.jpg&quot;,  &quot;en_name&quot;:&quot;Riyadh&quot;,  &quot;ar_name&quot;:&quot;الرياض&quot;,         &quot;en_desc&quot;:&quot;The capital and economic heart of Saudi Arabia.&quot;, &quot;ar_desc&quot;:&quot;عاصمة المملكة العربية السعودية.&quot;,&quot;color&quot;:&quot;#006C35&quot;},
+156	  {&quot;key&quot;:&quot;jeddah&quot;,  &quot;img&quot;:&quot;images/city_jeddah.jpg&quot;,  &quot;en_name&quot;:&quot;Jeddah&quot;,  &quot;ar_name&quot;:&quot;جدة&quot;,            &quot;en_desc&quot;:&quot;Red Sea port city, home of UNESCO-listed Al-Balad.&quot;,&quot;ar_desc&quot;:&quot;مدينة ساحلية تشتهر بحي البلد التاريخي.&quot;,&quot;color&quot;:&quot;#0D4A6B&quot;},
+157	  {&quot;key&quot;:&quot;madinah&quot;, &quot;img&quot;:&quot;images/city_madinah.jpg&quot;, &quot;en_name&quot;:&quot;Madinah&quot;, &quot;ar_name&quot;:&quot;المدينة المنورة&quot;, &quot;en_desc&quot;:&quot;The second holiest city in Islam.&quot;,&quot;ar_desc&quot;:&quot;ثاني أقدس مدينة في الإسلام.&quot;,&quot;color&quot;:&quot;#5C3A1E&quot;},
+158	  {&quot;key&quot;:&quot;mecca&quot;,   &quot;img&quot;:&quot;images/city_mecca.jpg&quot;,   &quot;en_name&quot;:&quot;Mecca&quot;,   &quot;ar_name&quot;:&quot;مكة المكرمة&quot;,    &quot;en_desc&quot;:&quot;The holiest city in Islam, destination of Hajj.&quot;,&quot;ar_desc&quot;:&quot;أقدس مدينة في الإسلام وقبلة الحج.&quot;,&quot;color&quot;:&quot;#6B3A2A&quot;},
+159	  {&quot;key&quot;:&quot;dammam&quot;,  &quot;img&quot;:&quot;images/city_dammam.jpg&quot;,  &quot;en_name&quot;:&quot;Dammam&quot;,  &quot;ar_name&quot;:&quot;الدمام&quot;,         &quot;en_desc&quot;:&quot;Gateway to the Eastern Province.&quot;,&quot;ar_desc&quot;:&quot;بوابة المنطقة الشرقية.&quot;,&quot;color&quot;:&quot;#3D1F00&quot;},
+160	  {&quot;key&quot;:&quot;tabuk&quot;,   &quot;img&quot;:&quot;images/city_tabuk.jpg&quot;,   &quot;en_name&quot;:&quot;Tabuk&quot;,   &quot;ar_name&quot;:&quot;تبوك&quot;,           &quot;en_desc&quot;:&quot;Northwestern jewel, home of NEOM.&quot;,&quot;ar_desc&quot;:&quot;جوهرة الشمال الغربي ومنطقة نيوم.&quot;,&quot;color&quot;:&quot;#4A3728&quot;},
+161	  {&quot;key&quot;:&quot;abha&quot;,    &quot;img&quot;:&quot;images/city_abha.jpg&quot;,    &quot;en_name&quot;:&quot;Abha&quot;,    &quot;ar_name&quot;:&quot;أبها&quot;,           &quot;en_desc&quot;:&quot;Cool mountain city of Asir Region.&quot;,&quot;ar_desc&quot;:&quot;مدينة الجبال في منطقة عسير.&quot;,&quot;color&quot;:&quot;#1A472A&quot;},
+162	  {&quot;key&quot;:&quot;hail&quot;,    &quot;img&quot;:&quot;images/city_hail.jpg&quot;,    &quot;en_name&quot;:&quot;Hail&quot;,    &quot;ar_name&quot;:&quot;حائل&quot;,           &quot;en_desc&quot;:&quot;Historic city known for ancient rock art.&quot;,&quot;ar_desc&quot;:&quot;مدينة تاريخية تشتهر بنقوشها الصخرية القديمة.&quot;,&quot;color&quot;:&quot;#7B5E2A&quot;},
+163	]
+164	
+165	TEAM = [
+166	  {&quot;name&quot;:&quot;Naif Alotaibi&quot;,   &quot;id&quot;:&quot;446001599&quot;,&quot;role_en&quot;:&quot;Team Leader&quot;,      &quot;role_ar&quot;:&quot;قائد الفريق&quot;,          &quot;bio_en&quot;:&quot;Project management and system architecture.&quot;,&quot;bio_ar&quot;:&quot;إدارة المشروع والبنية العامة للنظام.&quot;,&quot;img&quot;:&quot;images/member1.jpg&quot;},
+167	  {&quot;name&quot;:&quot;Adeeb Alqahtani&quot;, &quot;id&quot;:&quot;446013621&quot;,&quot;role_en&quot;:&quot;Backend Developer&quot;, &quot;role_ar&quot;:&quot;مطوّر الواجهة الخلفية&quot;, &quot;bio_en&quot;:&quot;Database design, Flask routes, and security.&quot;,&quot;bio_ar&quot;:&quot;تصميم قاعدة البيانات ومسارات Flask والأمان.&quot;,&quot;img&quot;:&quot;images/member2.jpg&quot;},
+168	  {&quot;name&quot;:&quot;Bader Albader&quot;,   &quot;id&quot;:&quot;446013730&quot;,&quot;role_en&quot;:&quot;UI/UX Designer&quot;,    &quot;role_ar&quot;:&quot;مصمم واجهات المستخدم&quot;,  &quot;bio_en&quot;:&quot;Heritage theme, CSS architecture, and seat map.&quot;,&quot;bio_ar&quot;:&quot;ثيم التراث وبنية CSS وخريطة المقاعد.&quot;,&quot;img&quot;:&quot;images/member3.jpg&quot;},
+169	  {&quot;name&quot;:&quot;Nawaf Nawfal&quot;,    &quot;id&quot;:&quot;446003561&quot;,&quot;role_en&quot;:&quot;QA &amp; Documentation&quot;, &quot;role_ar&quot;:&quot;ضمان الجودة والتوثيق&quot;, &quot;bio_en&quot;:&quot;Test cases, documentation, and GitHub management.&quot;,&quot;bio_ar&quot;:&quot;حالات الاختبار والتوثيق وإدارة GitHub.&quot;,&quot;img&quot;:&quot;images/member4.jpg&quot;},
+170	]
+171	
+172	SITE_IMAGES = {
+173	  &quot;hero_bg&quot;:    &quot;images/hero_bg.jpg&quot;,
+174	  &quot;login_bg&quot;:   &quot;images/login_bg.jpg&quot;,
+175	  &quot;about_hero&quot;: &quot;images/about_hero.jpg&quot;,
+176	  &quot;map&quot;:        &quot;&quot;,
+177	}
+178	
+179	# ─── DATABASE ──────────────────────────────────────────────────────────────────
+180	def get_db():
+181	    conn = sqlite3.connect(DB)
+182	    conn.row_factory = sqlite3.Row
+183	    return conn
+184	
+185	def sha(pw):
+186	    return hashlib.sha256(pw.encode()).hexdigest()
+187	
+188	def init_db():
+189	    conn = get_db(); c = conn.cursor()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-3">
+<div class="issue-block issue-sev-low">
+    <b>try_except_pass: </b> Try, Except, Pass detected.<br>
+    <b>Test ID:</b> B110<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>260<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html</a><br>
+
+<div class="code">
+<pre>
+259	        try: c.execute(sql)
+260	        except: pass
+261	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-4">
+<div class="issue-block issue-sev-low">
+    <b>try_except_pass: </b> Try, Except, Pass detected.<br>
+    <b>Test ID:</b> B110<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>274<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html</a><br>
+
+<div class="code">
+<pre>
+273	        try: c.execute(&quot;INSERT INTO users(username,password,role) VALUES(?,?,?)&quot;, (u[0], sha(u[1]), u[2]))
+274	        except: pass
+275	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-5">
+<div class="issue-block issue-sev-low">
+    <b>try_except_pass: </b> Try, Except, Pass detected.<br>
+    <b>Test ID:</b> B110<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>402<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html</a><br>
+
+<div class="code">
+<pre>
+401	            )
+402	        except: pass
+403	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-6">
+<div class="issue-block issue-sev-low">
+    <b>try_except_pass: </b> Try, Except, Pass detected.<br>
+    <b>Test ID:</b> B110<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>411<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html</a><br>
+
+<div class="code">
+<pre>
+410	            try: c.execute(&quot;INSERT INTO schedules(train_id,travel_date) VALUES(?,?)&quot;, (tid[0], d))
+411	            except: pass
+412	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-7">
+<div class="issue-block issue-sev-low">
+    <b>try_except_pass: </b> Try, Except, Pass detected.<br>
+    <b>Test ID:</b> B110<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>735<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html</a><br>
+
+<div class="code">
+<pre>
+734	                try: cur.execute(&quot;INSERT INTO schedules(train_id,travel_date) VALUES(?,?)&quot;, (tid, d))
+735	                except: pass
+736	            conn.commit(); flash(&quot;Train added.&quot;, &quot;success&quot;); return redirect(url_for(&quot;trains&quot;))
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-8">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./main.py" target="_blank">./main.py</a><br>
+    <b>Line number: </b>1001<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+1000	    print(&quot;═&quot; * 54 + &quot;\n&quot;)
+1001	    app.run(debug=True)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-9">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./security.py" target="_blank">./security.py</a><br>
+    <b>Line number: </b>68<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+67	        cols = &quot;, &quot;.join(fields)
+68	        for r in conn.execute(f&quot;SELECT id, {cols} FROM {table}&quot;).fetchall():
+69	            new = {f: encrypt(r[f]) for f in fields}
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-10">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./security.py" target="_blank">./security.py</a><br>
+    <b>Line number: </b>73<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+72	            sets = &quot;, &quot;.join(f&quot;{f}=?&quot; for f in fields)
+73	            conn.execute(f&quot;UPDATE {table} SET {sets}, nid_hash=? WHERE id=?&quot;,
+74	                         (*new.values(), blind_index(decrypt(r[&quot;national_id&quot;])), r[&quot;id&quot;]))
+</pre>
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
