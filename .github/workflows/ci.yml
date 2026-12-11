@@ -16,9 +16,9 @@ jobs:
     name: Functional tests (white-box + black-box)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -48,7 +48,7 @@ jobs:
 
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: functional-test-report
           path: SikkaFinalPhase4EVER/reports/
@@ -57,9 +57,9 @@ jobs:
     name: Non-functional tests (performance, reliability, security)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -93,7 +93,33 @@ jobs:
 
       - name: Upload test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: non-functional-test-report
           path: SikkaFinalPhase4EVER/reports/
+
+  publish-report:
+    name: Publish test report
+    needs: [functional-tests, non-functional-tests]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          path: test-reports
+
+      - name: Save the reports in the test-reports branch
+        run: |
+          cd test-reports
+          echo "Run ${{ github.run_number }} for commit ${{ github.sha }} on $(date -u '+%Y-%m-%d %H:%M UTC')" > README.md
+          git init -q -b test-reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Test reports for run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-reports
